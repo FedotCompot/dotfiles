@@ -33,6 +33,7 @@ config/                     -> $HOME/.config/
   pipewire/pipewire.conf.d/  DeepFilterNet noise-suppressed default mic (filter-chain)
   pavucontrol.ini           shows all recording streams, so the DeepFilterNet input is pickable
   electron44-flags.conf     system Electron 44 flags (Ferdium): VA-API Teams screenshare
+  vesktop-flags.conf        Vesktop (Discord) flags: VA-API screenshare encoding
   pikaur.conf.template      (seeded; pikaur rewrites paths locally)
 
 system/systemd/             -> /etc/systemd/system/ (copied by first-login.sh)
