@@ -207,6 +207,17 @@ hyprctl clients | grep -E "class|xwayland"
 `xwayland: 0` = native Wayland. `xwayland: 1` = still on the compatibility
 layer (something didn't take).
 
+### Noise-suppressed mic (DeepFilterNet)
+
+`config/pipewire/pipewire.conf.d/deepfilter-mic.conf` runs DeepFilterNet 3
+(`deepfilternet-plugin-pipewire-bin`) as a virtual source, **DeepFilterNet
+Mic**, which outranks hardware mics as the default source. Pick the real mic
+that feeds it in **pavucontrol → Recording → DeepFilterNet Mic**; WirePlumber
+remembers the choice. Until you pick one, WirePlumber chooses on its own and
+may grab the `snd_aloop` loopback. If an older default source is remembered,
+run `wpctl set-default` with the DeepFilterNet Mic id once. The filter costs
+about a quarter of one core, and only while something records.
+
 ### VSCode: use the Microsoft binary
 
 `visual-studio-code-bin` (AUR), not the open-source `code` package — only

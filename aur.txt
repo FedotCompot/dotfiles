@@ -1,6 +1,7 @@
 ayugram-desktop-bin
 bws-bin
 claude-desktop-extra
+deepfilternet-plugin-pipewire-bin
 droidcam
 etcher-bin
 ferdium-nightly-bin

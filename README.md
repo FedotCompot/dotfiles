@@ -30,7 +30,8 @@ config/                     -> $HOME/.config/
   autostart/                XDG autostart entries (ferdium)
   kdeglobals kiorc kwalletrc dolphinrc
   mimeapps.list             default app handlers
-  pavucontrol.ini
+  pipewire/pipewire.conf.d/  DeepFilterNet noise-suppressed default mic (filter-chain)
+  pavucontrol.ini           shows all recording streams, so the DeepFilterNet input is pickable
   electron44-flags.conf     system Electron 44 flags (Ferdium): VA-API Teams screenshare
   pikaur.conf.template      (seeded; pikaur rewrites paths locally)
 
