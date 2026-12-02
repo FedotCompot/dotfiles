@@ -116,8 +116,10 @@ alias hlp='less ~/.bashrc_help'
 alias da='date "+%Y-%m-%d %A %T %Z"'
 
 # Alias's to modified commands
-alias cp='cp -i'
-alias mv='mv -i'
+if [[ $- == *i* && -t 0 && -z ${CLAUDECODE:-}${AI_AGENT:-}${CODEX_THREAD_ID:-}${OPENCODE:-} ]]; then
+	alias cp='cp -i'
+	alias mv='mv -i'
+fi
 alias rm='trash -v'
 alias mkdir='mkdir -p'
 alias ps='ps auxf'
