@@ -34,7 +34,7 @@ hl.workspace_rule({ workspace = M.ws_teams,    monitor = M.monitor_right })
 hl.workspace_rule({ workspace = M.ws_utility,  monitor = M.monitor_right })
 hl.workspace_rule({ workspace = M.ws_settings, monitor = M.monitor_right })
 
--- Open default app when an empty workspace is focused
+-- Open default app when a workspace is visited for the first time
 local default_apps = {
     [M.ws_terminal] = "alacritty",
     [M.ws_browser]  = progs.browser_work,
@@ -49,22 +49,10 @@ local default_apps = {
     [M.ws_settings] = "pavucontrol",
 }
 
-local launch_grace = 10  -- seconds an app gets to map its window
-local launched_at = {}
-
-local function open_default_app(ws)
-    local cmd = ws and default_apps[ws.name]
-    if not cmd or not ws.is_empty then return end
-    if os.time() - (launched_at[ws.name] or 0) < launch_grace then return end
-    launched_at[ws.name] = os.time()
-    hl.exec_cmd(cmd, { workspace = ws.name })
-end
-
-hl.on("workspace.active", open_default_app)
-
-hl.on("hyprland.start", function()
-    for _, monitor in ipairs(hl.get_monitors()) do
-        open_default_app(monitor.active_workspace)
+hl.on("workspace.created", function(ws)
+    local cmd = default_apps[ws.name]
+    if cmd and ws.is_empty then
+        hl.exec_cmd(cmd, { workspace = ws.name })
     end
 end)
 
