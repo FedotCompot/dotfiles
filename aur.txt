@@ -14,6 +14,7 @@ hyprmoncfg
 localsend-bin
 masterpdfeditor-free
 omnictl-bin
+parsec-bin
 pikaur
 slsa-verifier-bin
 speedtest-go-bin
