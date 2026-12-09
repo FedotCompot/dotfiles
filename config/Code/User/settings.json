@@ -67,5 +67,11 @@
         "https://shadcn-vue.com": true,
         "https://spec.openapis.org/": true,
         "https://www.schemastore.org/": true
-    }
+    },
+    "window.restoreWindows": "none",
+    "workbench.editor.newTabButton": true,
+    "diffEditor.diffAlgorithm": "advanced-wasm",
+    "comments.thread.experimental.style": "floating",
+    "workbench.editor.experimental.emptyEditorHintActions": true,
+    "editor.textMateWebAssembly": true
 }
