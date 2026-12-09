@@ -27,6 +27,7 @@ config/                     -> $HOME/.config/
   nwg-look/                 GTK theme picker
   qt6ct/                    Qt theming
   Code/User/                VS Code settings + keybindings
+  Thunar/uca.xml            Thunar context-menu actions (terminal here, open in VS Code)
   autostart/                XDG autostart entries (ferdium)
   kdeglobals kiorc kwalletrc dolphinrc
   mimeapps.list             default app handlers
