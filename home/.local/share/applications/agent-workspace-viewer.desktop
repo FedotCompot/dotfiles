@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Agent Workspace Viewer
+Comment=Watch the agent's hidden desktop
+Keywords=agent;workspace;computer use;viewer;monitor;
+Exec=agent-workspace-viewer
+Icon=video-display
+Terminal=false
+Categories=Utility;
+StartupWMClass=agent-workspace-linux-viewer

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# open the viewer of a running agent workspace, picking one when several run
+set -euo pipefail
+
+running=$(agent-workspace-linux workspace list |
+  jq -r '.workspaces[] | select(.running) | "\(.id)\t\(.manifest.purpose // "")"')
+
+if [[ -z $running ]]; then
+  notify-send -a "Agent Workspace" "No agent workspace is running"
+  exit 0
+fi
+
+if [[ $(wc -l <<<"$running") -eq 1 ]]; then
+  id=$(cut -f1 <<<"$running")
+else
+  choice=$(hyprlauncher --dmenu <<<"${running//$'\t'/  —  }") || exit 0
+  id=${choice%%  —  *}
+  [[ -n $id ]] || exit 0
+fi
+
+pid=$(agent-workspace-linux viewer list |
+  jq -r --arg id "$id" '.viewers[] | select(.id == $id) | .pid' | head -1)
+if [[ -n $pid ]]; then
+  hyprctl dispatch "hl.dsp.focus({ window = \"pid:$pid\" })" >/dev/null
+  exit 0
+fi
+
+exec agent-workspace-linux viewer --id "$id" --exit-when-workspace-gone
