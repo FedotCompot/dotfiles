@@ -26,6 +26,7 @@ application/x-xz-compressed-tar=org.gnome.FileRoller.desktop
 application/x-zstd-compressed-tar=org.gnome.FileRoller.desktop
 application/zstd=org.gnome.FileRoller.desktop
 x-scheme-handler/opencode=ai.opencode.desktop.desktop
+x-scheme-handler/wifiman-desktop-dl=wifiman-desktop-handler.desktop
 
 [Added Associations]
 x-scheme-handler/tg=userapp-AyuGram Desktop-HIAQO3.desktop;userapp-AyuGram Desktop-GQ2MU3.desktop;
@@ -33,4 +34,4 @@ x-scheme-handler/tonsite=userapp-AyuGram Desktop-QHFQO3.desktop;userapp-AyuGram 
 video/matroska=vlc.desktop;
 application/pdf=masterpdfeditor4.desktop;
 x-scheme-handler/t3code=t3code.desktop;
-application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop;org.gnome.FileRoller.desktop;
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=ai.storyteller.gridcraft.desktop;libreoffice-calc.desktop;org.gnome.FileRoller.desktop;
