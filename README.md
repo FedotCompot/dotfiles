@@ -22,7 +22,8 @@ config/                     -> $HOME/.config/
   btop/                     btop system monitor
   satty/                    satty screenshot annotator (built from the fork)
   sunshine/                 sunshine.conf.template (seeded; the web UI rewrites it)
-  systemd/user/             waybar units, rclone-gdrive@ Google Drive mounts, deepfilter-mic
+  systemd/user/             waybar units, rclone-gdrive@ Google Drive mounts, deepfilter-mic,
+                            unit-failed-notify@ (desktop alert when a unit fails)
   fontconfig/               font rules
   nwg-look/                 GTK theme picker
   qt6ct/                    Qt theming
@@ -137,6 +138,11 @@ printf '[Service]\nEnvironment=RCLONE_VFS_CACHE_MIN_FREE_SPACE=50G\n' \
 systemctl --user daemon-reload
 systemctl --user restart 'rclone-gdrive@*'
 ```
+
+If a mount keeps failing for about 3 minutes, its unit gives up and
+`unit-failed-notify` shows a desktop notification with the last error. An
+expired token (`invalid_grant`) needs `rclone config reconnect <name>:`,
+then `systemctl --user restart rclone-gdrive@<name>`.
 
 Tokens live in `~/.config/rclone/rclone.conf`, which stays out of the repo,
 so re-run `gdrive-add` for each account on a new box. To drop one:

@@ -1,6 +1,10 @@
 # instance = rclone remote name, created by gdrive-add
 [Unit]
 Description=Google Drive mount for rclone remote %i
+# give up after ~3 minutes of failed starts instead of looping silently
+StartLimitIntervalSec=10min
+StartLimitBurst=20
+OnFailure=unit-failed-notify@%n.service
 
 [Service]
 Type=notify
