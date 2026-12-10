@@ -17,6 +17,8 @@ if [[ $unit == rclone-gdrive@*.service && $error == *invalid_grant* ]]; then
   remote=${remote%.service}
   hint="Token expired. Run: rclone config reconnect $remote:"
 fi
+hint+="${hint:+
+}Retry: systemctl --user reset-failed $unit && systemctl --user start $unit"
 
 body="${hint:+$hint
 }${error:-No error logged.}
