@@ -209,9 +209,14 @@ layer (something didn't take).
 
 ### Noise-suppressed mic (DeepFilterNet)
 
-`config/pipewire/pipewire.conf.d/deepfilter-mic.conf` runs DeepFilterNet 3
+`config/pipewire/deepfilter-mic.conf` runs DeepFilterNet 3
 (`deepfilternet-plugin-pipewire-bin`) as a virtual source, **DeepFilterNet
-Mic**, which outranks hardware mics as the default source. Pick the real mic
+Mic**, which outranks hardware mics as the default source. It runs in its own
+PipeWire process, `deepfilter-mic.service`: the plugin aborts when the CPU is
+too busy to keep up, and inside the main daemon that took down all audio. Now
+only the mic restarts. It doesn't use the stock `filter-chain.service`, because
+that would also load the package's example source from
+`/etc/pipewire/filter-chain.conf.d/`. Pick the real mic
 that feeds it in **pavucontrol → Recording → DeepFilterNet Mic**; WirePlumber
 remembers the choice. Until you pick one, WirePlumber chooses on its own and
 may grab the `snd_aloop` loopback. If an older default source is remembered,

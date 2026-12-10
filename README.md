@@ -22,7 +22,7 @@ config/                     -> $HOME/.config/
   btop/                     btop system monitor
   satty/                    satty screenshot annotator (built from the fork)
   sunshine/                 sunshine.conf.template (seeded; the web UI rewrites it)
-  systemd/user/             waybar units, rclone-gdrive@ Google Drive mounts
+  systemd/user/             waybar units, rclone-gdrive@ Google Drive mounts, deepfilter-mic
   fontconfig/               font rules
   nwg-look/                 GTK theme picker
   qt6ct/                    Qt theming
@@ -31,7 +31,7 @@ config/                     -> $HOME/.config/
   autostart/                XDG autostart entries (ferdium)
   kdeglobals kiorc kwalletrc dolphinrc
   mimeapps.list             default app handlers
-  pipewire/pipewire.conf.d/  DeepFilterNet noise-suppressed default mic (filter-chain)
+  pipewire/deepfilter-mic.conf  DeepFilterNet noise-suppressed default mic (own daemon)
   pavucontrol.ini           shows all recording streams, so the DeepFilterNet input is pickable
   electron44-flags.conf     system Electron 44 flags (Ferdium): VA-API Teams screenshare
   vesktop-flags.conf        Vesktop (Discord) flags: VA-API screenshare encoding

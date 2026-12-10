@@ -1,0 +1,14 @@
+[Unit]
+Description=DeepFilterNet noise-suppressed mic
+After=pipewire.service pipewire-session-manager.service
+BindsTo=pipewire.service
+
+[Service]
+ExecStart=/usr/bin/pipewire -c deepfilter-mic.conf
+Restart=on-failure
+# a plugin panic must not hit the start limit
+RestartSec=2
+Slice=session.slice
+
+[Install]
+WantedBy=pipewire.service
