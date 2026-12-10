@@ -5,7 +5,6 @@
 #
 #   1. Enable system services (kept out of chroot for safety)
 #      + daily AUR auto-update timer (system/systemd/)
-#      + ThinkPad lap-mode power override (system/systemd/)
 #      + ufw firewall, user services (hyprmoncfgd, gnome-keyring, sunshine)
 #      + tailscale up without an exit node
 #   2. GNOME color-scheme = prefer-dark (XDG hint picked up by Firefox/Electron)
@@ -62,19 +61,6 @@ if sudo systemctl is-enabled "aur-autoupdate@$USER.timer" >/dev/null 2>&1; then
   note "already enabled (units refreshed)"
 else
   sudo systemctl enable --now "aur-autoupdate@$USER.timer"
-  note "enabled + started"
-fi
-
-# 1b2. Undo the ThinkPad lap-mode power cap; a stand trips the lap sensor.
-step "Lap mode power override"
-sudo install -m 755 -t /usr/local/bin "$SYSTEM_DIR"/../bin/lapmode-power
-sudo install -m 644 -t /etc/systemd/system "$SYSTEM_DIR"/lapmode-power.service
-sudo systemctl daemon-reload
-if sudo systemctl is-enabled lapmode-power.service >/dev/null 2>&1; then
-  sudo systemctl try-restart lapmode-power.service
-  note "already enabled (unit refreshed)"
-else
-  sudo systemctl enable --now lapmode-power.service
   note "enabled + started"
 fi
 

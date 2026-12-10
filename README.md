@@ -41,11 +41,6 @@ config/                     -> $HOME/.config/
 system/systemd/             -> /etc/systemd/system/ (copied by first-login.sh)
   aur-autoupdate@.{service,timer}  daily update of selected AUR packages
   grub-btrfsd.service.d/     watch Timeshift's snapshot dir, not /.snapshots
-  lapmode-power.service      keep the full CPU power limit when the ThinkPad
-                             wrongly detects a lap (it caps PL1 at ~10 W)
-
-system/bin/                 -> /usr/local/bin/ (copied by first-login.sh)
-  lapmode-power             re-applies the full PL1 the firmware keeps lowering
 ```
 
 Files ending in `.template` are **copied** on first install instead of
