@@ -19,8 +19,9 @@ ExecStart=/usr/bin/rclone mount %i_all: %h/GoogleDrive/%i \
   --rc --rc-addr unix://%t/rclone-gdrive-%i.sock --rc-no-auth
 # prefetch the whole tree like the drive app; polling keeps it fresh
 ExecStartPost=/usr/bin/rclone rc --unix-socket %t/rclone-gdrive-%i.sock vfs/refresh recursive=true _async=true
-# a crashed mount leaves a dead endpoint behind
+# a crashed mount leaves a dead endpoint and rc socket behind
 ExecStopPost=-/usr/bin/fusermount3 -uz %h/GoogleDrive/%i
+ExecStopPost=-/usr/bin/rm -f %t/rclone-gdrive-%i.sock
 Restart=on-failure
 RestartSec=10
 
