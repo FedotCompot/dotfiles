@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# hold the full PL1 while the ThinkPad wrongly reports lap mode
+set -u
+
+lap=/sys/devices/platform/thinkpad_acpi/dytc_lapmode
+pl1=/sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw
+read -r full </sys/class/powercap/intel-rapl:0/constraint_0_power_limit_uw
+# lap mode sets ~10.5 W; the 5 W heat cap stays
+floor=${LAP_FLOOR_UW:-8000000}
+
+# builtin sleep, no fork per tick
+exec {tick}<> <(:)
+
+was=""
+while :; do
+  read -r on <"$lap" || on=$was
+  if [[ $on != "$was" ]]; then
+    if [[ $on == 1 ]]; then
+      echo "lap mode on: holding PL1 at $((full / 1000000)) W"
+    else
+      echo "lap mode off"
+    fi
+    was=$on
+  fi
+  if [[ $on == 1 ]]; then
+    read -r cur <"$pl1"
+    if ((cur >= floor && cur < full)); then
+      echo "$full" >"$pl1"
+    fi
+  fi
+  # firmware re-applies the cap about every second
+  read -rt 0.2 -u "$tick" || :
+done
