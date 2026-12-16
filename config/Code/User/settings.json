@@ -74,5 +74,6 @@
     "comments.thread.experimental.style": "floating",
     "workbench.editor.experimental.emptyEditorHintActions": true,
     "editor.textMateWebAssembly": true,
-    "multiDiffEditor.experimental.variant": "noCards"
+    "multiDiffEditor.experimental.variant": "noCards",
+    "editor.experimentalGpuAcceleration": "on"
 }
