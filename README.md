@@ -41,6 +41,9 @@ config/                     -> $HOME/.config/
 system/systemd/             -> /etc/systemd/system/ (copied by first-login.sh)
   aur-autoupdate@.{service,timer}  daily update of selected AUR packages
   grub-btrfsd.service.d/     watch Timeshift's snapshot dir, not /.snapshots
+
+system/logind.conf.d/       -> /etc/systemd/logind.conf.d/ (copied by first-login.sh)
+  lid.conf                  closing the lid locks the screen instead of suspending
 ```
 
 Files ending in `.template` are **copied** on first install instead of

@@ -128,6 +128,8 @@ It's idempotent. What it does:
    (`enable` only — `--now` would yank the TTY session). `grub-btrfsd`
    gets a drop-in switching it to `--timeshift-auto`; the stock unit
    watches `/.snapshots`, which doesn't exist without snapper.
+   Copies a logind drop-in so closing the lid locks the screen instead
+   of suspending.
    Also turns on `ufw` (inbound dropped except WinBox `8291/tcp`,
    MikroTik discovery `5678/udp`, `20561/udp`, and Sunshine's ports on
    `tailscale0` only) and enables the user units `hyprmoncfgd` (applies

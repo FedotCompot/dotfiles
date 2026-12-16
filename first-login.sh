@@ -4,6 +4,7 @@
 # (or shouldn't) be done from chroot or via symlinked dotfiles:
 #
 #   1. Enable system services (kept out of chroot for safety)
+#      + lock instead of suspend on lid close (system/logind.conf.d/)
 #      + daily AUR auto-update timer (system/systemd/)
 #      + ufw firewall, user services (hyprmoncfgd, gnome-keyring, sunshine)
 #      + tailscale up without an exit node
@@ -51,6 +52,10 @@ else
   sudo systemctl enable sddm
   note "sddm enabled (will start on next boot)"
 fi
+
+sudo install -Dm644 -t /etc/systemd/logind.conf.d "$(dirname "$SYSTEM_DIR")"/logind.conf.d/lid.conf
+sudo systemctl reload systemd-logind
+note "lid close locks instead of suspending"
 
 # 1b. Daily AUR auto-update timer.
 # Copied, not linked: root must not run a unit the user can edit.
