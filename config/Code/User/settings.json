@@ -73,5 +73,6 @@
     "diffEditor.diffAlgorithm": "advanced-wasm",
     "comments.thread.experimental.style": "floating",
     "workbench.editor.experimental.emptyEditorHintActions": true,
-    "editor.textMateWebAssembly": true
+    "editor.textMateWebAssembly": true,
+    "multiDiffEditor.experimental.variant": "noCards"
 }
