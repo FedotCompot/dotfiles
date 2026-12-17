@@ -33,6 +33,10 @@ config/                     -> $HOME/.config/
   kdeglobals kiorc kwalletrc dolphinrc
   mimeapps.list             default app handlers
   pipewire/deepfilter-mic.conf  DeepFilterNet noise-suppressed default mic (own daemon)
+  wireplumber/wireplumber.conf.d/51-bt-sco-priority.conf
+                            keeps Bluetooth-mic users (DeepFilterNet / calls) on the A2DP loopback
+                            source instead of the internal SCO node, so WirePlumber's autoswitch
+                            does not flap the card between A2DP and headset mode
   pavucontrol.ini           shows all recording streams, so the DeepFilterNet input is pickable
   electron44-flags.conf     system Electron 44 flags (Ferdium): VA-API Teams screenshare
   vesktop-flags.conf        Vesktop (Discord) flags: VA-API screenshare encoding
