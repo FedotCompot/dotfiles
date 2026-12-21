@@ -4,3 +4,5 @@ Description=Notify that %i failed
 [Service]
 Type=oneshot
 ExecStart=%h/.local/bin/unit-failed-notify %i
+# waits for a click on the notification
+TimeoutStartSec=infinity

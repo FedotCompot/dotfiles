@@ -150,7 +150,9 @@ If a mount keeps failing for about 3 minutes, its unit gives up and
 `unit-failed-notify` shows a desktop notification with the last error. An
 expired token (`invalid_grant`) needs `rclone config reconnect <name>:`,
 then `systemctl --user reset-failed rclone-gdrive@<name>` (a unit that gave up
-refuses manual starts until reset) and `systemctl --user start rclone-gdrive@<name>`.
+refuses manual starts until reset) and `systemctl --user start rclone-gdrive@<name>`. The
+notification's **Fix** button runs these in a terminal, and **Copy command**
+puts them on the clipboard.
 
 Tokens live in `~/.config/rclone/rclone.conf`, which stays out of the repo,
 so re-run `gdrive-add` for each account on a new box. To drop one:

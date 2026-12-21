@@ -11,18 +11,30 @@ error=$(journalctl --user "_SYSTEMD_USER_UNIT=$unit" -n 50 -o cat --no-pager |
   grep -i -E 'error|fail|invalid|denied|refused' | grep -v -i 'not found in /etc/mtab' | tail -n 1 |
   sed -E 's/Get "[^"]*": //g' | cut -c1-300 || true)
 
+fix="systemctl --user reset-failed $unit && systemctl --user start $unit"
 hint=""
 if [[ $unit == rclone-gdrive@*.service && $error == *invalid_grant* ]]; then
   remote=${unit#rclone-gdrive@}
   remote=${remote%.service}
-  hint="Token expired. Run: rclone config reconnect $remote:"
+  hint="Token expired. Run: rclone config reconnect $remote:
+"
+  fix="rclone config reconnect $remote: && $fix"
 fi
-hint+="${hint:+
-}Retry: systemctl --user reset-failed $unit && systemctl --user start $unit"
+hint+="Retry: $fix"
 
-body="${hint:+$hint
-}${error:-No error logged.}
+body="$hint
+${error:-No error logged.}
 journalctl --user -u $unit"
 
+# detached, so they outlive this oneshot's cgroup
+detach() { systemd-run --user --collect --quiet -- "$@"; }
+
 echo "notifying: $unit failed"
-notify-send -u critical -a systemd -i dialog-error "$unit failed" "$body"
+action=$(notify-send -u critical -a systemd -i dialog-error --wait \
+  --action=run=Fix --action=copy='Copy command' \
+  "$unit failed" "$body" || true)
+
+case $action in
+run) detach alacritty --title "Fix $unit" -e bash -c "$fix; read -rsn1 -p 'Press any key to close'" ;;
+copy) detach wl-copy --foreground -- "$fix" ;;
+esac
