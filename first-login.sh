@@ -6,7 +6,7 @@
 #   1. Enable system services (kept out of chroot for safety)
 #      + lock instead of suspend on lid close (system/logind.conf.d/)
 #      + daily AUR auto-update timer (system/systemd/)
-#      + ufw firewall, user services (hyprmoncfgd, gnome-keyring, sunshine)
+#      + ufw firewall, user services (rootless docker, hyprmoncfgd, gnome-keyring, sunshine)
 #      + tailscale up without an exit node
 #   2. GNOME color-scheme = prefer-dark (XDG hint picked up by Firefox/Electron)
 #   3. User .desktop entries:
@@ -88,7 +88,7 @@ sudo systemctl enable ufw >/dev/null 2>&1
 
 # 1d. User services; they start with the next graphical session.
 step "User services"
-user_services=(deepfilter-mic hyprmoncfgd hypridle hyprpaper gnome-keyring-daemon.socket app-dev.lizardbyte.app.Sunshine)
+user_services=(docker deepfilter-mic hyprmoncfgd hypridle hyprpaper gnome-keyring-daemon.socket app-dev.lizardbyte.app.Sunshine)
 for svc in "${user_services[@]}"; do
   if systemctl --user is-enabled "$svc" >/dev/null 2>&1; then
     note "$svc already enabled"
