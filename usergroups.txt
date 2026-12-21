@@ -5,7 +5,6 @@
 
 power
 usbmux
-docker
 video
 input
 wheel

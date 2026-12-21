@@ -37,7 +37,7 @@ step "Enabling system services"
 SYSTEM_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/system/systemd"
 sudo install -Dm644 -t /etc/systemd/system/grub-btrfsd.service.d "$SYSTEM_DIR"/grub-btrfsd.service.d/timeshift.conf
 sudo systemctl daemon-reload
-boot_services=(NetworkManager bluetooth cups cronie docker grub-btrfsd tailscaled proton.VPN)
+boot_services=(NetworkManager bluetooth cups cronie grub-btrfsd tailscaled proton.VPN)
 for svc in "${boot_services[@]}"; do
   if sudo systemctl is-enabled "$svc" >/dev/null 2>&1; then
     note "$svc already enabled"
@@ -97,6 +97,12 @@ for svc in "${user_services[@]}"; do
     note "$svc enabled"
   fi
 done
+if ! docker context inspect rootless >/dev/null 2>&1; then
+  docker context create rootless --description "Rootless daemon" \
+    --docker "host=unix:///run/user/$(id -u)/docker.sock" >/dev/null
+fi
+docker context use rootless >/dev/null 2>&1
+note "docker CLI uses the rootless daemon"
 
 # 1e. Tailscale: tailscaled reconnects on every boot once up.
 step "Tailscale"
@@ -283,7 +289,7 @@ fi
 
 # 6. Remaining manual checklist ----------------------------------------------
 step "Remaining manual steps"
-note "- reboot       — picks up sddm, applies the docker group to your session"
+note "- reboot       — picks up sddm"
 note "- claude       — run from any project dir; first launch opens a browser for OAuth"
 note "- proton vpn   — protonvpn signin <username>"
 note "- blueman      — pair Bluetooth devices"

@@ -123,7 +123,7 @@ It's idempotent. What it does:
 
 1. Enables system services: `NetworkManager`, `bluetooth`, `cups`,
    `cronie` (runs Timeshift's boot schedule),
-   `docker`, `grub-btrfsd`, `tailscaled`, `proton.VPN` (with
+   `grub-btrfsd`, `tailscaled`, `proton.VPN` (with
    `enable --now`), and `sddm`
    (`enable` only — `--now` would yank the TTY session). `grub-btrfsd`
    gets a drop-in switching it to `--timeshift-auto`; the stock unit
@@ -132,7 +132,8 @@ It's idempotent. What it does:
    of suspending.
    Also turns on `ufw` (inbound dropped except WinBox `8291/tcp`,
    MikroTik discovery `5678/udp`, `20561/udp`, and Sunshine's ports on
-   `tailscale0` only) and enables the user units `hyprmoncfgd` (applies
+   `tailscale0` only) and enables the user units `docker` (rootless
+   daemon, made the default `docker context`), `hyprmoncfgd` (applies
    `config/hyprmoncfg/` profiles), `hypridle` (locks with hyprlock after
    15 idle minutes and before sleep), `hyprpaper` (wallpaper),
    `gnome-keyring-daemon.socket` (Secret
