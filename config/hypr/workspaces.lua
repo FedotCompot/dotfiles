@@ -1,10 +1,10 @@
 local progs = require("programs")
 local M = {}
 
--- Monitor names — keep workspace assignments below readable and portable
-M.monitor_left   = "DP-4"
-M.monitor_center = "HDMI-A-1"
-M.monitor_right  = "DP-3"
+-- Matched by serial: dock port names swap between reconnects
+M.monitor_left   = "desc:Lenovo Group Limited Q24h-10 U5HDPPTT"
+M.monitor_center = "desc:Lenovo Group Limited Q24h-10 U5HDPR7A"
+M.monitor_right  = "desc:Lenovo Group Limited Q24h-10 U5HDPR79"
 
 -- Numbers row layout (left → right): ` 1 2 3 4 5 6 7 8 9 0 - =
 -- Workspace IDs match physical keyboard position so waybar order is consistent
