@@ -16,7 +16,7 @@ home/                       -> $HOME/
 config/                     -> $HOME/.config/
   starship.toml             (prompt config, unpacked from mybash)
   hypr/                     Hyprland (conf + lua modules + scripts)
-  hyprmoncfg/               hyprmon monitor profile
+  hyprmoncfg/               monitor profile (seeded; hyprmoncfg rewrites it)
   waybar/                   Waybar (config, style, mediaplayer.py, power menu)
   swaync/                   Sway notification center
   btop/                     btop system monitor

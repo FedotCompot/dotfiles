@@ -1,63 +1,16 @@
 {
   "name": "profile-main",
   "created_at": "2026-04-30T16:24:08.613462337Z",
-  "updated_at": "2026-05-12T09:51:54.857506633Z",
+  "updated_at": "2026-12-17T18:04:02.515764961Z",
   "outputs": [
     {
-      "key": "lenovo group limited|len x24a|vk953539",
-      "match_key": "lenovo group limited|len x24a|vk953539",
-      "name": "DP-4",
-      "make": "Lenovo Group Limited",
-      "model": "LEN X24A",
-      "serial": "VK953539",
-      "enabled": true,
-      "mode": "1920x1080@60.00Hz",
-      "width": 1920,
-      "height": 1080,
-      "refresh": 60,
-      "x": -1920,
-      "y": 0,
-      "scale": 1,
-      "transform": 0,
-      "bitdepth": 8,
-      "cm": "srgb",
-      "sdr_brightness": 1,
-      "sdr_saturation": 1,
-      "sdr_min_luminance": 0.2,
-      "sdr_max_luminance": 80,
-      "min_luminance": 0
-    },
-    {
-      "key": "lenovo group limited|q24h-10|u5hdpr79",
-      "match_key": "lenovo group limited|q24h-10|u5hdpr79",
+      "key": "lenovo group limited|q24h-10|u5hdpptt",
+      "match_key": "lenovo group limited|q24h-10|u5hdpptt",
       "name": "DP-3",
+      "description": "Lenovo Group Limited Q24h-10 U5HDPPTT",
       "make": "Lenovo Group Limited",
       "model": "Q24h-10",
-      "serial": "U5HDPR79",
-      "enabled": true,
-      "mode": "2560x1440@59.95Hz",
-      "width": 2560,
-      "height": 1440,
-      "refresh": 59.95,
-      "x": 2560,
-      "y": 0,
-      "scale": 1,
-      "transform": 0,
-      "bitdepth": 8,
-      "cm": "srgb",
-      "sdr_brightness": 1,
-      "sdr_saturation": 1,
-      "sdr_min_luminance": 0.2,
-      "sdr_max_luminance": 80,
-      "min_luminance": 0
-    },
-    {
-      "key": "lenovo group limited|q24h-10|u5hdpr7a",
-      "match_key": "lenovo group limited|q24h-10|u5hdpr7a",
-      "name": "HDMI-A-1",
-      "make": "Lenovo Group Limited",
-      "model": "Q24h-10",
-      "serial": "U5HDPR7A",
+      "serial": "U5HDPPTT",
       "enabled": true,
       "mode": "2560x1440@59.95Hz",
       "width": 2560,
@@ -76,18 +29,69 @@
       "min_luminance": 0
     },
     {
+      "key": "lenovo group limited|q24h-10|u5hdpr79",
+      "match_key": "lenovo group limited|q24h-10|u5hdpr79",
+      "name": "DP-4",
+      "description": "Lenovo Group Limited Q24h-10 U5HDPR79",
+      "make": "Lenovo Group Limited",
+      "model": "Q24h-10",
+      "serial": "U5HDPR79",
+      "enabled": true,
+      "mode": "2560x1440@59.95Hz",
+      "width": 2560,
+      "height": 1440,
+      "refresh": 59.95,
+      "x": 5120,
+      "y": 0,
+      "scale": 1,
+      "transform": 0,
+      "bitdepth": 8,
+      "cm": "srgb",
+      "sdr_brightness": 1,
+      "sdr_saturation": 1,
+      "sdr_min_luminance": 0.2,
+      "sdr_max_luminance": 80,
+      "min_luminance": 0
+    },
+    {
+      "key": "lenovo group limited|q24h-10|u5hdpr7a",
+      "match_key": "lenovo group limited|q24h-10|u5hdpr7a",
+      "name": "HDMI-A-1",
+      "description": "Lenovo Group Limited Q24h-10 U5HDPR7A",
+      "make": "Lenovo Group Limited",
+      "model": "Q24h-10",
+      "serial": "U5HDPR7A",
+      "enabled": true,
+      "mode": "2560x1440@59.95Hz",
+      "width": 2560,
+      "height": 1440,
+      "refresh": 59.95,
+      "x": 2560,
+      "y": 0,
+      "scale": 1,
+      "transform": 0,
+      "bitdepth": 8,
+      "cm": "srgb",
+      "sdr_brightness": 1,
+      "sdr_saturation": 1,
+      "sdr_min_luminance": 0.2,
+      "sdr_max_luminance": 80,
+      "min_luminance": 0
+    },
+    {
       "key": "chimei innolux corporation|0x13c8",
       "match_key": "chimei innolux corporation|0x13c8",
       "name": "eDP-1",
+      "description": "Chimei Innolux Corporation 0x13C8",
       "make": "Chimei Innolux Corporation",
       "model": "0x13C8",
       "enabled": false,
-      "mode": "preferred",
-      "width": 0,
-      "height": 0,
+      "mode": "1920x1200@60.00Hz",
+      "width": 1920,
+      "height": 1200,
       "refresh": 60,
-      "x": -1,
-      "y": -1,
+      "x": 0,
+      "y": 0,
       "scale": 1,
       "transform": 0,
       "bitdepth": 8,
@@ -102,10 +106,10 @@
   "workspaces": {
     "enabled": true,
     "strategy": "manual",
-    "max_workspaces": 9,
+    "max_workspaces": 13,
     "group_size": 3,
     "monitor_order": [
-      "lenovo group limited|len x24a|vk953539",
+      "lenovo group limited|q24h-10|u5hdpptt",
       "chimei innolux corporation|0x13c8",
       "lenovo group limited|q24h-10|u5hdpr7a",
       "lenovo group limited|q24h-10|u5hdpr79"
@@ -114,18 +118,19 @@
       {
         "workspace": "1",
         "output_key": "lenovo group limited|q24h-10|u5hdpr7a",
-        "output_name": "HDMI-A-1"
+        "output_name": "HDMI-A-1",
+        "default": true
       },
       {
         "workspace": "2",
-        "output_key": "lenovo group limited|len x24a|vk953539",
-        "output_name": "DP-4"
+        "output_key": "lenovo group limited|q24h-10|u5hdpptt",
+        "output_name": "DP-3",
+        "default": true
       },
       {
         "workspace": "3",
         "output_key": "lenovo group limited|q24h-10|u5hdpr7a",
-        "output_name": "HDMI-A-1",
-        "default": true
+        "output_name": "HDMI-A-1"
       },
       {
         "workspace": "4",
@@ -139,33 +144,44 @@
       },
       {
         "workspace": "6",
-        "output_key": "lenovo group limited|q24h-10|u5hdpr79",
-        "output_name": "DP-3"
+        "output_key": "lenovo group limited|q24h-10|u5hdpr7a",
+        "output_name": "HDMI-A-1"
       },
       {
         "workspace": "7",
         "output_key": "lenovo group limited|q24h-10|u5hdpr79",
-        "output_name": "DP-3"
+        "output_name": "DP-4",
+        "default": true
       },
       {
         "workspace": "8",
         "output_key": "lenovo group limited|q24h-10|u5hdpr79",
-        "output_name": "DP-3"
+        "output_name": "DP-4"
       },
       {
         "workspace": "9",
         "output_key": "lenovo group limited|q24h-10|u5hdpr79",
-        "output_name": "DP-3"
+        "output_name": "DP-4"
       },
       {
         "workspace": "10",
         "output_key": "lenovo group limited|q24h-10|u5hdpr79",
-        "output_name": "DP-3"
+        "output_name": "DP-4"
       },
       {
         "workspace": "11",
-        "output_key": "lenovo group limited|len x24a|vk953539",
-        "output_name": "DP-4"
+        "output_key": "lenovo group limited|q24h-10|u5hdpptt",
+        "output_name": "DP-3"
+      },
+      {
+        "workspace": "12",
+        "output_key": "lenovo group limited|q24h-10|u5hdpr7a",
+        "output_name": "HDMI-A-1"
+      },
+      {
+        "workspace": "13",
+        "output_key": "lenovo group limited|q24h-10|u5hdpr7a",
+        "output_name": "HDMI-A-1"
       },
       {
         "workspace": "f[1]",
